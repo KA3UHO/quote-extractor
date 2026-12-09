@@ -73,6 +73,17 @@
     const example = document.querySelector('#example');
     const api = location.hostname.endsWith('.github.io') ? document.body.dataset.api : '';
 
+    async function requestModel(endpoint, data) {
+      const request = () => fetch(api + endpoint, {method: 'POST', body: data});
+      try {
+        return await request();
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        status.textContent = 'Повторяю подключение к модели…';
+        return request();
+      }
+    }
+
     function setBusy(busy, message) {
       submit.disabled = example.disabled = busy;
       form.setAttribute('aria-busy', String(busy));
@@ -84,7 +95,7 @@
       results.replaceChildren();
       previews.replaceChildren();
       try {
-        const response = await fetch(api + endpoint, {method: 'POST', body: data});
+        const response = await requestModel(endpoint, data);
         let body;
         try {
           body = await response.json();
@@ -132,7 +143,13 @@
         setBusy(false, 'Готово.');
       } catch (error) {
         results.textContent = 'Результат пока недоступен.';
-        setBusy(false, error instanceof TypeError ? 'Не удалось подключиться к модели.' : error.message);
+        if (error instanceof TypeError && api) {
+          const link = document.createElement('a');
+          link.href = api + '/';
+          link.textContent = 'Открыть демо напрямую';
+          results.append(' ', link);
+        }
+        setBusy(false, error instanceof TypeError ? 'Связь с моделью прервалась. Попробуйте ещё раз.' : error.message);
       }
     }
 
