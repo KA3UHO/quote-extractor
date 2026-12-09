@@ -25,6 +25,8 @@
     h2 { font-size: 19px; margin: 0 0 10px; }
     blockquote { margin: 10px 0; border-left: 3px solid #3c71c8; padding: 4px 12px; white-space: pre-line; }
     .page { color: #405168; margin: 0 0 16px; }
+    figure { margin: 14px 0 0; }
+    figcaption { margin-bottom: 6px; font-weight: 600; }
     img { display: block; width: 100%; height: auto; border: 1px solid #d5deeb; border-radius: 8px; }
     img[hidden] { display: none; }
     footer { margin-top: 16px; color: #405168; font-size: 14px; }
@@ -53,7 +55,7 @@
       <section aria-labelledby="result-title">
         <h2 id="result-title">Результат</h2>
         <div id="results">Здесь появятся цитата и номер страницы.</div>
-        <img id="preview" alt="Страница первой цитаты с подсветкой" hidden>
+        <div id="previews"></div>
       </section>
     </div>
     <footer id="privacy">Для временного демо используйте учебные материалы. Файлы до 20 МБ.
@@ -66,7 +68,7 @@
     const prompt = document.querySelector('#prompt');
     const status = document.querySelector('#status');
     const results = document.querySelector('#results');
-    const preview = document.querySelector('#preview');
+    const previews = document.querySelector('#previews');
     const submit = document.querySelector('#submit');
     const example = document.querySelector('#example');
     const api = location.hostname.endsWith('.github.io') ? document.body.dataset.api : '';
@@ -80,8 +82,7 @@
     async function search(endpoint, data) {
       setBusy(true, 'Ищу цитату…');
       results.replaceChildren();
-      preview.hidden = true;
-      preview.removeAttribute('src');
+      previews.replaceChildren();
       try {
         const response = await fetch(api + endpoint, {method: 'POST', body: data});
         let body;
@@ -91,18 +92,42 @@
           throw new Error('Сервис временно недоступен. Попробуйте позже.');
         }
         if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Не удалось обработать запрос.');
+        const pages = body.page_previews ?? (body.items.length && body.page_preview_jpeg
+          ? [{page: body.items[0].page, jpeg: body.page_preview_jpeg}]
+          : []);
+        const previewPages = new Set(pages.map(entry => entry.page));
         for (const item of body.items) {
           const quote = document.createElement('blockquote');
           quote.textContent = item.quote;
           const page = document.createElement('p');
           page.className = 'page';
-          page.textContent = `Страница ${item.page}${item.verified ? ' · сверено с текстом документа' : ''}`;
+          const itemPages = [...new Set(item.bboxes?.map(([number]) => number) || [])].sort((a, b) => a - b);
+          for (const [index, number] of (itemPages.length ? itemPages : [item.page]).entries()) {
+            if (index) page.append(' · ');
+            const label = `Страница ${number}`;
+            if (previewPages.has(number)) {
+              const link = document.createElement('a');
+              link.href = `#preview-page-${number}`;
+              link.textContent = label;
+              page.append(link);
+            } else {
+              page.append(label);
+            }
+          }
+          if (item.verified) page.append(' · сверено с текстом документа');
           results.append(quote, page);
         }
         if (!body.items.length) results.textContent = 'Цитата по этому запросу не найдена.';
-        if (body.items.length && body.page_preview_jpeg) {
-          preview.src = 'data:image/jpeg;base64,' + body.page_preview_jpeg;
-          preview.hidden = false;
+        for (const {page, jpeg} of pages) {
+          const figure = document.createElement('figure');
+          figure.id = `preview-page-${page}`;
+          const caption = document.createElement('figcaption');
+          caption.textContent = `Страница ${page} · подсветка совпадений`;
+          const image = document.createElement('img');
+          image.alt = `Страница ${page} с подсвеченными цитатами`;
+          image.src = 'data:image/jpeg;base64,' + jpeg;
+          figure.append(caption, image);
+          previews.append(figure);
         }
         setBusy(false, 'Готово.');
       } catch (error) {
