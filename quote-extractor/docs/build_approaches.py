@@ -50,7 +50,7 @@ CANDIDATES = [
 HYPOTHESES = {
     "H1": "B2 даёт quote_exact = 100% по построению, а B1 заметно ниже",
     "H2": "BM25 выигрывает на точных запросах, dense на смысловых, hybrid лучше обоих по среднему",
-    "H3": "VLM до 3B дороже по времени и хуже по качеству, чем hybrid RAG",
+    "H3": "Прямой разбор страниц с VLM уступает гибридному RAG по совпадению с эталоном и медианной задержке",
     "H4": "LoRA сильнее всего улучшает отказы и формат, а не поиск ответа",
     "H5": "Q4 почти не снижает качество, но экономит RAM",
     "H6": "Весь текст в контексте (A6) хуже hybrid (A3) и по скорости, и по качеству",
@@ -310,7 +310,8 @@ def failures_section(rows: list[dict], details: dict) -> str:
     out = []
     for r in rows:
         if r.get("status") != "ok":
-            out.append(f"- **{r['id']} {r['name']}**: не запускался ({r['status']}): {r.get('reason') or ND}")
+            status = "прогон не завершился" if r["status"] == "failed" else "вариант пропущен"
+            out.append(f"- **{r['id']} {r['name']}**: {status}. Причина: {r.get('reason') or ND}")
             continue
         notes = (r.get("notes") or "").removeprefix("ошибки: ")
         ids = [x.strip() for x in notes.split(",") if x.strip()]
@@ -364,8 +365,8 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
     parts.append("## 1. Задача и требования\n")
     parts.append("Пользователь загружает PDF, скан или фото и пишет, что найти. Для каждого пункта система "
                  "возвращает краткий вывод, дословную цитату из документа, страницу и координаты для подсветки. "
-                 "Главное требование: цитата дословная и проверяемая, а не пересказ модели. Всё работает "
-                 "локально на ноутбуке, без облачных LLM\n")
+                 "Цитату можно сверить с исходной страницей. При локальном запуске модели и OCR "
+                 "работают на компьютере пользователя.\n")
 
     parts.append("## 2. Кандидаты (гипотезы до эксперимента)\n")
     for title, text in CANDIDATES:
@@ -403,7 +404,7 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
     parts.append(f"- Модели ollama: {models or ND}\n")
 
     parts.append("## 4. Результаты\n")
-    parts.append("Прочерк - метрики нет (вариант не запускался или метрика к нему не относится)\n")
+    parts.append("Прочерк означает, что метрика отсутствует или неприменима.\n")
     for axis in sorted({r["axis"] for r in rows}):
         parts.append(f"### Ось {axis}. {AXES.get(axis, '')}\n")
         parts.append(results_table([r for r in rows if r["axis"] == axis]) + "\n")
@@ -418,7 +419,7 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
 
     parts.append("## 6. Решение\n")
     parts.append("### Матрица решений\n")
-    parts.append("Веса: дословность 30%, поиск 25%, отказы 15%, локальность 20%, простота 10% (веса из ТЗ, не менял). "
+    parts.append("Веса: дословность 30%, поиск 25%, отказы 15%, локальность 20%, простота 10%. "
                  "Шкала каждого критерия 0..1:\n")
     parts.append("- дословность = quote_exact как есть\n- поиск = среднее hit_at_k и answer_match\n"
                  "- отказы = refusal_accuracy\n- локальность = 1 - среднее min-max нормированных latency_p95 и "
@@ -455,8 +456,8 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
     a1 = idx.get("C2")
     parts.append(f"- Таблицы: блоки OCR и текстового слоя теряют структуру строк и столбцов; отдельной разметки "
                  f"таблиц в gold нет, поэтому числа по ним: {ND}")
-    parts.append(f"- Рукопись: Tesseract её почти не читает; CER Tesseract на OCR-страницах gold: "
-                 f"{_row_word(a1, 'cer')}, рукописных страниц в gold нет")
+    parts.append(f"- Эталонный набор не содержит рукописных страниц. CER Tesseract "
+                 f"на печатных OCR-страницах в этом наборе: {_row_word(a1, 'cer')}.")
     parts.append("- Очень длинные документы: поиск масштабируется, но top-k ограничивает, сколько текста видит "
                  f"модель; hit_at_k при top-k 3/6/10: {_row_word(idx.get('G1'), 'hit_at_k')} / "
                  f"{_row_word(idx.get('G2'), 'hit_at_k')} / {_row_word(idx.get('G3'), 'hit_at_k')}")
@@ -468,12 +469,12 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
     tried = ", ".join(f"{i} {idx[i]['name']}" for i in ("A1", "A3", "A4", "A6", "B1") if i in idx)
     if best:
         b1 = idx.get("B1")
-        parts.append(f"Юристам и обычным людям нужно быстро найти в договоре или скане нужное место и быть уверенным, "
-                     f"что цитата настоящая, а не пересказ модели. Я сравнил на одном gold: {tried}. Выбрал "
-                     f"{best['id']} {best_row['name']}: модель только указывает фрагменты, цитату подставляет код. "
-                     f"Итог: quote_exact {_row_word(best_row, 'quote_exact')} (у B1, где модель пишет цитату сама, "
-                     f"{_row_word(b1, 'quote_exact')}), answer_match {_row_word(best_row, 'answer_match')}, ответ за "
-                     f"{_row_word(best_row, 'latency_p50')} с по медиане на ноутбуке\n")
+        parts.append(f"Задача — найти нужный пункт в договоре или скане и показать его в исходном документе. "
+                     f"Варианты {tried} вошли в программу оценки. По матрице выбран {best['id']} "
+                     f"({best_row['name']}). Модель выбирает фрагменты, а программа извлекает текст цитаты. "
+                     f"На эталонном наборе quote_exact составила {_row_word(best_row, 'quote_exact')} "
+                     f"(B1: {_row_word(b1, 'quote_exact')}), answer_match — {_row_word(best_row, 'answer_match')}. "
+                     f"Медианное время ответа в этом прогоне — {_row_word(best_row, 'latency_p50')} с.\n")
     else:
         parts.append(f"Питч: {ND}, ни один вариант не запустился\n")
     parts.append("### Пробовал / результат / почему не выбрал\n")
@@ -494,16 +495,16 @@ def build(results_dir: Path, out: Path, img_dir: Path) -> str:
     a3, a4, f1, f2, f3, f4 = (idx.get(i) for i in ("A3", "A4", "F1", "F2", "F3", "F4"))
     b1, b2 = idx.get("B1"), idx.get("B2")
     qa = [
-        ("Почему не просто ChatGPT?", "Документы часто нельзя отправлять в облако, а облачная модель тоже "
-         f"пересказывает цитаты. Локально всё работает офлайн; quote_exact выбранного варианта "
-         f"{_row_word(best_row, 'quote_exact')}"),
+        ("Что даёт локальный запуск?", "Файл остаётся на компьютере пользователя. Интерфейс показывает "
+         f"источник цитаты и страницу, а quote_exact выбранного варианта составила "
+         f"{_row_word(best_row, 'quote_exact')}."),
         ("Почему не один VLM?", f"A4 (VLM по страницам): answer_match {_row_word(a4, 'answer_match')}, latency_p50 "
          f"{_row_word(a4, 'latency_p50')} с против {_row_word(a3, 'answer_match')} и {_row_word(a3, 'latency_p50')} с "
          f"у hybrid A3; статус A4: {(a4 or {}).get('status', ND)}"),
         ("Почему не большая модель?", f"qwen3 0.6b / 1.7b / 4b: answer_match {_row_word(f1, 'answer_match')} / "
          f"{_row_word(f2, 'answer_match')} / {_row_word(f3, 'answer_match')}, peak_ram_mb "
-         f"{_row_word(f1, 'peak_ram_mb')} / {_row_word(f2, 'peak_ram_mb')} / {_row_word(f3, 'peak_ram_mb')}. Модель "
-         "только выбирает фрагменты, ей не нужно много знаний"),
+         f"{_row_word(f1, 'peak_ram_mb')} / {_row_word(f2, 'peak_ram_mb')} / {_row_word(f3, 'peak_ram_mb')}. "
+         "Оценка памяти относится к процессу пайплайна. Модель выбирает фрагменты из подготовленного контекста."),
         ("Зачем дообучать, если есть промпт?", f"LoRA (F4): refusal_accuracy {_row_word(f4, 'refusal_accuracy')} "
          f"против {_row_word(f2, 'refusal_accuracy')} у базы; вердикт H4: {hv['H4'][0]}"),
         ("Как гарантируете, что цитата не выдумана?", "Модель возвращает только id фрагментов, текст цитаты берёт "
