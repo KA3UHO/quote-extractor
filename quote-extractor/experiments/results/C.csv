@@ -1,0 +1,5 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+C1,C,Текстовый слой,ok,,1.0,1.0,0.7812,0.25,0.5,0.6845,10.4883,2027.7,1296.3,"ошибки: q8, q9, q11"
+C2,C,Tesseract,ok,,1.0,1.0,0.8438,0.25,0.0,0.6848,11.3705,1978.3,1296.3,"ошибки: q8, q9, q11"
+C3,C,PaddleOCR,skipped,пакет paddleocr не установлен,,,,,,,,,,
+C4,C,VLM-транскрипция,ok,,1.0,1.0,0.7188,0.25,0.0,0.7119,10.3256,2157.8,4348.7,"ошибки: q8, q9, q11"

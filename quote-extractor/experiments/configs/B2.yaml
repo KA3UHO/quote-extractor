@@ -1,0 +1,12 @@
+id: B2
+axis: B
+name: chunk_ids
+description: Модель возвращает chunk_ids, цитату подставляет код (дефолт)
+overrides:
+  quote:
+    mode: chunk_ids
+    narrow: true
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

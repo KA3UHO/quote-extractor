@@ -1,0 +1,11 @@
+id: E2
+axis: E
+name: e5-small
+description: intfloat/multilingual-e5-small
+overrides:
+  retrieval:
+    dense_model: intfloat/multilingual-e5-small
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

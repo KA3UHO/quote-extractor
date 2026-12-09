@@ -1,0 +1,1742 @@
+{
+  "meta": {
+    "timestamp": "2026-12-09T20:04:07",
+    "stage": "full",
+    "versions": {
+      "python": "3.11.18",
+      "pydantic": "2.14.4",
+      "numpy": "2.4.6",
+      "pymupdf": "2.2",
+      "rank-bm25": "0.2.2",
+      "snowballstemmer": "3.2.1",
+      "httpx": "0.29.0",
+      "opencv-python-headless": "5.1.0.95",
+      "pytesseract": "0.3.13",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "psutil": "7.2.2"
+    },
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "cpu_count": 12,
+      "ram_gb": 31.7
+    },
+    "model": "ollama:qwen3:1.7b",
+    "embedder": "BAAI/bge-m3",
+    "seed": 42,
+    "temperature": 0,
+    "config": {
+      "ocr": {
+        "engine": "tesseract",
+        "langs": [
+          "ru",
+          "en"
+        ],
+        "dpi": 250,
+        "preprocess": true,
+        "min_text_chars": 20
+      },
+      "chunking": {
+        "target_words": 180,
+        "overlap_blocks": 1,
+        "tokens_per_word": 1.4
+      },
+      "retrieval": {
+        "dense_model": "BAAI/bge-m3",
+        "top_k": 6,
+        "rrf_k": 60,
+        "use_bm25": true,
+        "use_dense": true,
+        "split_subqueries": true
+      },
+      "llm": {
+        "backend": "ollama",
+        "model": "qwen3:1.7b",
+        "host": "http://localhost:11434",
+        "gguf_path": null,
+        "temperature": 0,
+        "timeout_s": 60,
+        "seed": 42,
+        "constrained": true,
+        "num_ctx": 8192
+      },
+      "quote": {
+        "max_chars": 1500,
+        "mode": "chunk_ids",
+        "narrow": true
+      },
+      "vlm_fallback": {
+        "enabled": false,
+        "model": "qwen2.5vl:3b",
+        "ocr_conf_threshold": 0.6
+      },
+      "cache_dir": "<USERPROFILE>\\OneDrive\\Desktop\\quote-extractor\\.cache"
+    }
+  },
+  "metrics": {
+    "n_questions": 40,
+    "n_answerable": 32,
+    "k": 6,
+    "hit_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "quote_exact": 1.0,
+    "answer_match": 0.8125,
+    "mean_iou": 0.7105023980390995,
+    "page_match": 0.875,
+    "refusal_accuracy": 0.25,
+    "false_refusal": 0.0,
+    "by_type": {
+      "composite": {
+        "n": 4,
+        "answer_match": 0.5,
+        "hit_at_k": 1.0
+      },
+      "exact": {
+        "n": 14,
+        "answer_match": 0.8571428571428571,
+        "hit_at_k": 1.0
+      },
+      "semantic": {
+        "n": 14,
+        "answer_match": 0.8571428571428571,
+        "hit_at_k": 1.0
+      }
+    },
+    "latency_p50_s": 0.704789499999606,
+    "latency_p95_s": 9.968840759996596,
+    "index_time_max_s": 0.008268699995824136,
+    "peak_rss_mb": 1977.1,
+    "ru_maxrss_mb": 1978.6
+  },
+  "per_question": [
+    {
+      "doc": "lease.pdf",
+      "question": "что сказано про залог",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 9.783904200005054,
+        "llm": 2.545990599996003,
+        "resolve": 0.000487299999804236,
+        "total": 12.330382100000861
+      },
+      "results": [
+        {
+          "quote": "При подписании договора Арендатор вносит залог в размере 30000 рублей. Залог возвращается в течение 10 дней после окончания аренды при отсутствии повреждений имущества.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "какой срок аренды",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.09745500000281027,
+        "llm": 0.3922674999994342,
+        "resolve": 0.00022850000095786527,
+        "total": 0.48995100000320235
+      },
+      "results": [
+        {
+          "quote": "Срок аренды составляет 11 месяцев с даты подписания акта приёма и передачи квартиры.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "сколько стоит аренда в месяц и до какого числа платить",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.09340840000368189,
+        "llm": 0.7347893999976804,
+        "resolve": 0.0005393000028561801,
+        "total": 0.8287371000042185
+      },
+      "results": [
+        {
+          "quote": "Ежемесячная арендная плата составляет 45000 рублей и вносится не позднее 5 числа текущего месяца банковским переводом на счёт Арендодателя.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        },
+        {
+          "quote": "Ежемесячная арендная плата составляет 45000 рублей и вносится не позднее 5 числа текущего месяца банковским переводом на счёт Арендодателя.\nПри подписании договора Арендатор вносит залог в размере 30000 рублей. Залог возвращается в течение 10 дней после окончания аренды при отсутствии повреждений имущества.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "можно ли держать кошку или собаку",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11589520000416087,
+        "llm": 0.3595292999962112,
+        "resolve": 0.00032310000096913427,
+        "total": 0.4757476000013412
+      },
+      "results": [
+        {
+          "quote": "Арендатор не вправе сдавать квартиру в субаренду без письменного согласия Арендодателя.\nСодержание домашних животных в квартире допускается только с письменного согласия Арендодателя.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.5191256830601093,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "как расторгнуть договор раньше срока",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08735310000338359,
+        "llm": 0.3875516999978572,
+        "resolve": 0.0002345000029890798,
+        "total": 0.4751393000042299
+      },
+      "results": [
+        {
+          "quote": "Досрочное расторжение договора возможно по инициативе любой стороны при письменном уведомлении другой стороны не менее чем за 30 дней.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "кто платит за свет и воду",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08806889999686973,
+        "llm": 0.3635387000031187,
+        "resolve": 0.00023669999791309237,
+        "total": 0.45184429999790154
+      },
+      "results": [
+        {
+          "quote": "Коммунальные платежи за электроэнергию и воду оплачивает Арендатор по показаниям счётчиков.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "залог; срок аренды",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.14613030000327853,
+        "llm": 0.6205190999971819,
+        "resolve": 0.00038299999869195744,
+        "total": 0.7670323999991524
+      },
+      "results": [
+        {
+          "quote": "При подписании договора Арендатор вносит залог в размере 30000 рублей. Залог возвращается в течение 10 дней после окончания аренды при отсутствии повреждений имущества.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        },
+        {
+          "quote": "Срок аренды составляет 11 месяцев с даты подписания акта приёма и передачи квартиры.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "субаренда; осмотр квартиры арендодателем",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.17046750000008615,
+        "llm": 0.6430270999990171,
+        "resolve": 0.0004972999959136359,
+        "total": 0.8139918999950169
+      },
+      "results": [
+        {
+          "quote": "Арендатор не вправе сдавать квартиру в субаренду без письменного согласия Арендодателя.\nСодержание домашних животных в квартире допускается только с письменного согласия Арендодателя.\nАрендодатель вправе осматривать квартиру не чаще одного раза в месяц, предупредив Арендатора за два дня.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.3611111111111111,
+      "answer_match": false,
+      "page_match": true
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "штраф за курение в квартире",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08945959999982733,
+        "llm": 0.5106749999977183,
+        "resolve": 0.0004929000060656108,
+        "total": 0.6006275000036112
+      },
+      "results": [
+        {
+          "quote": "Арендатор не вправе сдавать квартиру в субаренду без письменного согласия Арендодателя.\nСодержание домашних животных в квартире допускается только с письменного согласия Арендодателя.\nАрендодатель вправе осматривать квартиру не чаще одного раза в месяц, предупредив Арендатора за два дня.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "рецепт борща",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": true,
+      "timings": {
+        "retrieval": 0.08103089999349322,
+        "llm": 0.11520730000484036,
+        "resolve": 1.9999999494757503e-05,
+        "total": 0.19625819999782834
+      },
+      "results": [],
+      "quote_exact": null
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "сколько стоит место на парковке",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.1351208999985829,
+        "llm": 0.28881259999616304,
+        "resolve": 0.0003510000024107285,
+        "total": 0.42428449999715667
+      },
+      "results": [
+        {
+          "quote": "Ежемесячная арендная плата составляет 45000 рублей и вносится не позднее 5 числа текущего месяца банковским переводом на счёт Арендодателя.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "транспортировочные болты",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08118059999833349,
+        "llm": 0.3791289000000688,
+        "resolve": 0.00038160000258358195,
+        "total": 0.4606911000009859
+      },
+      "results": [
+        {
+          "quote": "Перед первым использованием удалите транспортировочные болты с задней панели машины. Сохраните болты для будущей перевозки.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "код ошибки E21",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.07127509999554604,
+        "llm": 0.5109620000002906,
+        "resolve": 0.0004461999997147359,
+        "total": 0.5826832999955514
+      },
+      "results": [
+        {
+          "quote": "Если на дисплее появился код ошибки E21, проверьте, не засорён ли сливной шланг и фильтр насоса.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как стирать шерстяной свитер",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.10401350000029197,
+        "llm": 0.7005583999998635,
+        "resolve": 0.0004914999954053201,
+        "total": 0.8050633999955608
+      },
+      "results": [
+        {
+          "quote": "Программа Хлопок предназначена для прочных тканей и стирает при температуре до 90 градусов.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.0,
+      "answer_match": false,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как часто чистить фильтр насоса",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11293209999712417,
+        "llm": 0.31225580000318587,
+        "resolve": 0.0002336999968974851,
+        "total": 0.4254215999972075
+      },
+      "results": [
+        {
+          "quote": "Фильтр сливного насоса нужно очищать один раз в месяц. Перед очисткой отключите машину от сети и подставьте ёмкость для воды.\nЕсли на дисплее появился код ошибки E21, проверьте, не засорён ли сливной шланг и фильтр насоса.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.5630630630630631,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "можно ли включать машину через удлинитель",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08856509999895934,
+        "llm": 0.32349539999995613,
+        "resolve": 0.0003037999995285645,
+        "total": 0.41236429999844404
+      },
+      "results": [
+        {
+          "quote": "Подключайте машину только к розетке с заземлением. Не используйте удлинители и переходники.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "гарантийный срок; быстрая программа",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.1595655999990413,
+        "llm": 0.57000970000081,
+        "resolve": 0.00040609999996377155,
+        "total": 0.729981399999815
+      },
+      "results": [
+        {
+          "quote": "Гарантийный срок на машину составляет 24 месяца с даты продажи.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        },
+        {
+          "quote": "Быстрая программа длится 15 минут и рассчитана на загрузку не более 2 килограммов слегка загрязнённого белья.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "сколько электроэнергии потребляет сушилка",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08578219999617431,
+        "llm": 0.3022142999980133,
+        "resolve": 0.00032050000299932435,
+        "total": 0.38831699999718694
+      },
+      "results": [
+        {
+          "quote": "Фильтр сливного насоса нужно очищать один раз в месяц. Перед очисткой отключите машину от сети и подставьте ёмкость для воды.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как подключить машину к wifi",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.09129929999471642,
+        "llm": 0.3066134000036982,
+        "resolve": 0.0003588999970816076,
+        "total": 0.3982715999954962
+      },
+      "results": [
+        {
+          "quote": "Подключайте машину только к розетке с заземлением. Не используйте удлинители и переходники.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 3.14",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c7",
+        "c6",
+        "c3",
+        "c4",
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.07342019999487093,
+        "llm": 9.788639500002319,
+        "resolve": 0.01424129999941215,
+        "total": 9.876300999996602
+      },
+      "results": [
+        {
+          "quote": "Ответ к задаче 3.14: 12,6 квадратных сантиметра.\nОтвет к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Задача 14.3. Сторона квадрата равна 24 см. Найдите его периметр и площадь.\nЗадача 14.4. Вычислите значение выражения 27 умножить на 4 плюс 43 и запишите ответ.\nЗадача 14.5. Поезд прошёл 30 километров за 5 часа. Найдите его среднюю скорость.",
+          "page": 13,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        },
+        {
+          "quote": "Задача 14.2. В классе 21 учеников, из них 2 девочек. Какую долю составляют мальчики?\nЗадача 14.3. Сторона квадрата равна 24 см. Найдите его периметр и площадь.\nЗадача 14.4. Вычислите значение выражения 27 умножить на 4 плюс 43 и запишите ответ.",
+          "page": 13,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        },
+        {
+          "quote": "Задача 14.1. Поезд прошёл 18 километров за 6 часа. Найдите его среднюю скорость.\nЗадача 14.2. В классе 21 учеников, из них 2 девочек. Какую долю составляют мальчики?\nЗадача 14.3. Сторона квадрата равна 24 см. Найдите его периметр и площадь.",
+          "page": 13,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        },
+        {
+          "quote": "Задача 12.3. Поезд прошёл 22 километров за 6 часа. Найдите его среднюю скорость.",
+          "page": 11,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 13.3. В классе 23 учеников, из них 2 девочек. Какую долю составляют мальчики?",
+          "page": 12,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 7.2. Сторона квадрата равна 14 см. Найдите его периметр и площадь.\nЗадача 7.3. Вычислите значение выражения 17 умножить на 6 плюс 14 и запишите ответ.",
+          "page": 6,
+          "verified": true,
+          "chunk_ids": [
+            "c3"
+          ]
+        },
+        {
+          "quote": "Задача 10.1. Поезд прошёл 14 километров за 2 часа. Найдите его среднюю скорость.\nЗадача 10.2. В классе 17 учеников, из них 3 девочек. Какую долю составляют мальчики?\nЗадача 10.3. Сторона квадрата равна 20 см. Найдите его периметр и площадь.",
+          "page": 9,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 9.1. Вычислите значение выражения 13 умножить на 6 плюс 14 и запишите ответ.",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 9.3. В классе 19 учеников, из них 3 девочек. Какую долю составляют мальчики?",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.0,
+      "answer_match": false,
+      "page_match": false
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 4.7",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c3",
+        "c7",
+        "c8",
+        "c2",
+        "c1",
+        "c4"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11446279999654507,
+        "llm": 4.949901600004523,
+        "resolve": 0.0018748999937088229,
+        "total": 5.066239299994777
+      },
+      "results": [
+        {
+          "quote": "Задача 7.2. Сторона квадрата равна 14 см. Найдите его периметр и площадь.\nЗадача 7.3. Вычислите значение выражения 17 умножить на 6 плюс 14 и запишите ответ.\nЗадача 7.4. Поезд прошёл 20 километров за 2 часа. Найдите его среднюю скорость.",
+          "page": 6,
+          "verified": true,
+          "chunk_ids": [
+            "c3",
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 13.4. Сторона квадрата равна 26 см. Найдите его периметр и площадь.\nЗадача 13.5. Вычислите значение выражения 29 умножить на 4 плюс 46 и запишите ответ.",
+          "page": 12,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Ответ к задаче 3.14: 12,6 квадратных сантиметра.\nОтвет к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Ответ к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Ответ к задаче 4.2: корни уравнения 2 и 3.\nОтвет к задаче 5.1: 1020 рублей.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.0,
+      "answer_match": false,
+      "page_match": false
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 5.3",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c4",
+        "c3",
+        "c5",
+        "c2",
+        "c6"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.07823500000085915,
+        "llm": 7.183668300000136,
+        "resolve": 0.010879900000873022,
+        "total": 7.272783200001868
+      },
+      "results": [
+        {
+          "quote": "Задача 5.1. Цена товара составляла 1200 рублей и снизилась на 15 процентов. Найдите новую цену.\nЗадача 5.3. Вклад в банке под 8 процентов годовых составил 5400 рублей через год. Найдите первоначальную сумму вклада.",
+          "page": 4,
+          "verified": true,
+          "chunk_ids": [
+            "c2"
+          ]
+        },
+        {
+          "quote": "Задача 9.5. Вычислите значение выражения 25 умножить на 5 плюс 26 и запишите ответ.",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 10.3. Сторона квадрата равна 20 см. Найдите его периметр и площадь.\nЗадача 10.4. Вычислите значение выражения 23 умножить на 5 плюс 27 и запишите ответ.\nЗадача 10.5. Поезд прошёл 26 километров за 6 часа. Найдите его среднюю скорость.",
+          "page": 9,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 9.3. В классе 19 учеников, из них 3 девочек. Какую долю составляют мальчики?",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 10.2. В классе 17 учеников, из них 3 девочек. Какую долю составляют мальчики?\nЗадача 10.3. Сторона квадрата равна 20 см. Найдите его периметр и площадь.\nЗадача 10.4. Вычислите значение выражения 23 умножить на 5 плюс 27 и запишите ответ.",
+          "page": 9,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.5514018691588785,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "формула дискриминанта",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c2",
+        "c6",
+        "c4",
+        "c3",
+        "c7"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08689869999943767,
+        "llm": 0.8907065999956103,
+        "resolve": 0.0010513000015635043,
+        "total": 0.9786565999966115
+      },
+      "results": [
+        {
+          "quote": "Дискриминант вычисляется по формуле D равно b в квадрате минус четыре a c. Если дискриминант отрицателен, действительных корней нет.",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "как найти площадь треугольника",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c7",
+        "c3",
+        "c5",
+        "c2",
+        "c6"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.09870220000448171,
+        "llm": 0.8735235999993165,
+        "resolve": 0.0009847999972407706,
+        "total": 0.973210600001039
+      },
+      "results": [
+        {
+          "quote": "Площадь треугольника равна половине произведения основания на высоту, проведённую к этому основанию.\nЗадача 3.16. Основание треугольника равно 8 см, высота равна 5 см. Найдите площадь треугольника.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1",
+            "c3",
+            "c5",
+            "c6"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.5076142131979695,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "ответ к задаче 3.14",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c7",
+        "c6",
+        "c1",
+        "c3",
+        "c4"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.13214999999763677,
+        "llm": 6.264352799997141,
+        "resolve": 0.006026100003509782,
+        "total": 6.402528899998288
+      },
+      "results": [
+        {
+          "quote": "Ответ к задаче 3.14: 12,6 квадратных сантиметра.\nОтвет к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Задача 12.6. Вычислите значение выражения 31 умножить на 4 плюс 47 и запишите ответ.",
+          "page": 11,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 12.3. Поезд прошёл 22 километров за 6 часа. Найдите его среднюю скорость.",
+          "page": 11,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 13.3. В классе 23 учеников, из них 2 девочек. Какую долю составляют мальчики?",
+          "page": 12,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 12.5. Сторона квадрата равна 28 см. Найдите его периметр и площадь.\nЗадача 12.6. Вычислите значение выражения 31 умножить на 4 плюс 47 и запишите ответ.",
+          "page": 11,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        },
+        {
+          "quote": "Задача 7.3. Вычислите значение выражения 17 умножить на 6 плюс 14 и запишите ответ.",
+          "page": 6,
+          "verified": true,
+          "chunk_ids": [
+            "c3"
+          ]
+        },
+        {
+          "quote": "Задача 3.14. Найдите площадь круга радиусом 2 см. Ответ округлите до десятых.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.5274725274725275,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "задача про скидку на товар",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c2",
+        "c3",
+        "c7",
+        "c4",
+        "c6",
+        "c5"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11110869999538409,
+        "llm": 11.613701900001615,
+        "resolve": 0.0022855999995954335,
+        "total": 11.727096199996595
+      },
+      "results": [
+        {
+          "quote": "Задача 5.1. Цена товара составляла 1200 рублей и снизилась на 15 процентов. Найдите новую цену.",
+          "page": 4,
+          "verified": true,
+          "chunk_ids": [
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 3.16; Задача 4.2",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c4",
+        "c7",
+        "c1",
+        "c3",
+        "c6",
+        "c2",
+        "c5"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.16921920000459068,
+        "llm": 7.2519133999958285,
+        "resolve": 0.010945200003334321,
+        "total": 7.4320778000037535
+      },
+      "results": [
+        {
+          "quote": "Задача 3.14. Найдите площадь круга радиусом 2 см. Ответ округлите до десятых.\nЗадача 3.15. Найдите длину окружности, если площадь круга равна 50 квадратных сантиметров.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        },
+        {
+          "quote": "Ответ к задаче 3.14: 12,6 квадратных сантиметра.\nОтвет к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Ответ к задаче 4.2: корни уравнения 2 и 3.",
+          "page": 15,
+          "verified": true,
+          "chunk_ids": [
+            "c8"
+          ]
+        },
+        {
+          "quote": "Задача 9.2. Поезд прошёл 16 километров за 2 часа. Найдите его среднюю скорость.\nЗадача 9.3. В классе 19 учеников, из них 3 девочек. Какую долю составляют мальчики?\nЗадача 9.4. Сторона квадрата равна 22 см. Найдите его периметр и площадь.",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 10.2. В классе 17 учеников, из них 3 девочек. Какую долю составляют мальчики?\nЗадача 10.3. Сторона квадрата равна 20 см. Найдите его периметр и площадь.\nЗадача 10.4. Вычислите значение выражения 23 умножить на 5 плюс 27 и запишите ответ.",
+          "page": 9,
+          "verified": true,
+          "chunk_ids": [
+            "c4"
+          ]
+        },
+        {
+          "quote": "Задача 15.2. Сторона квадрата равна 22 см. Найдите его периметр и площадь.\nЗадача 15.3. Вычислите значение выражения 25 умножить на 4 плюс 38 и запишите ответ.\nЗадача 15.4. Поезд прошёл 28 километров за 5 часа. Найдите его среднюю скорость.",
+          "page": 14,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        },
+        {
+          "quote": "Задача 15.1. В классе 19 учеников, из них 2 девочек. Какую долю составляют мальчики?\nЗадача 15.2. Сторона квадрата равна 22 см. Найдите его периметр и площадь.\nЗадача 15.3. Вычислите значение выражения 25 умножить на 4 плюс 38 и запишите ответ.",
+          "page": 14,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        },
+        {
+          "quote": "Задача 15.3. Вычислите значение выражения 25 умножить на 4 плюс 38 и запишите ответ.\nЗадача 15.4. Поезд прошёл 28 километров за 5 часа. Найдите его среднюю скорость.",
+          "page": 14,
+          "verified": true,
+          "chunk_ids": [
+            "c7"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.0,
+      "answer_match": false,
+      "page_match": false
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 9.4",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c4",
+        "c3",
+        "c1",
+        "c6",
+        "c7",
+        "c5"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.09756589999597054,
+        "llm": 6.177823400001216,
+        "resolve": 0.009023200000228826,
+        "total": 6.284412499997416
+      },
+      "results": [
+        {
+          "quote": "Задача 9.4. Сторона квадрата равна 22 см. Найдите его периметр и площадь.",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4",
+            "c3",
+            "c1",
+            "c6",
+            "c7",
+            "c5"
+          ]
+        },
+        {
+          "quote": "Задача 4.2. Решите уравнение x в квадрате минус 5 x плюс 6 равно нулю.\nЗадача 4.7. При каком значении параметра уравнение x в квадрате плюс p x плюс 9 равно нулю имеет ровно один корень?",
+          "page": 3,
+          "verified": true,
+          "chunk_ids": [
+            "c4",
+            "c3",
+            "c1",
+            "c6",
+            "c7",
+            "c5"
+          ]
+        },
+        {
+          "quote": "Задача 9.3. В классе 19 учеников, из них 3 девочек. Какую долю составляют мальчики?\nЗадача 9.4. Сторона квадрата равна 22 см. Найдите его периметр и площадь.",
+          "page": 8,
+          "verified": true,
+          "chunk_ids": [
+            "c4",
+            "c3",
+            "c1",
+            "c6",
+            "c7",
+            "c5"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "задача про поезд, который ехал 3 часа",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c6",
+        "c4",
+        "c5",
+        "c7",
+        "c3",
+        "c2"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.15575259999604896,
+        "llm": 6.213398799998686,
+        "resolve": 0.00888630000554258,
+        "total": 6.378037700000277
+      },
+      "results": [
+        {
+          "quote": "Задача 12.3. Поезд прошёл 22 километров за 6 часа. Найдите его среднюю скорость.",
+          "page": 11,
+          "verified": true,
+          "chunk_ids": [
+            "c6"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.0,
+      "answer_match": false,
+      "page_match": false
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "теорема Пифагора",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c3",
+        "c7",
+        "c4",
+        "c6",
+        "c2"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.13626369999838062,
+        "llm": 1.1973790000047302,
+        "resolve": 0.0018709999931161292,
+        "total": 1.335513699996227
+      },
+      "results": [
+        {
+          "quote": "Задача 7.2. Сторона квадрата равна 14 см. Найдите его периметр и площадь.",
+          "page": 6,
+          "verified": true,
+          "chunk_ids": [
+            "c1",
+            "c3",
+            "c6"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "рецепт борща",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.5062010999972699,
+        "llm": 1.0359605999983614,
+        "resolve": 0.0010304000024916604,
+        "total": 1.543192099998123
+      },
+      "results": [
+        {
+          "quote": "Сборник домашних рецептов\nБорщ. Нарежьте свёклу соломкой и потушите её с томатной пастой. В кипящий мясной бульон положите капусту и картофель, через 15 минут добавьте свёклу, морковь и лук. Варите ещё 10 минут.\nПеред подачей борщ должен настояться под крышкой не менее 20 минут. Подавайте со сметаной и зеленью.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.592948717948718,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "как приготовить сырники",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.0906369000003906,
+        "llm": 0.6131883999987622,
+        "resolve": 0.0005432999969343655,
+        "total": 0.7043685999960871
+      },
+      "results": [
+        {
+          "quote": "Сырники. Смешайте 500 граммов творога, 2 яйца, 3 столовые ложки сахара и 4 столовые ложки муки. Сформируйте небольшие лепёшки и обжарьте на среднем огне по 3 минуты с каждой стороны.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "сколько должно стоять тесто для блинов",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11542090000148164,
+        "llm": 0.5895559999989928,
+        "resolve": 0.00023350000265054405,
+        "total": 0.705210400003125
+      },
+      "results": [
+        {
+          "quote": "Блины. Взбейте 3 яйца с щепоткой соли и 2 ложками сахара, влейте пол литра молока и постепенно добавьте 250 граммов муки. Тесто должно постоять 30 минут.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "сколько хранить блины",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.11210330000176327,
+        "llm": 0.30803620000369847,
+        "resolve": 0.00022509999689646065,
+        "total": 0.4203646000023582
+      },
+      "results": [
+        {
+          "quote": "Хранить готовые блины можно в холодильнике до трёх суток.",
+          "page": 2,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "рецепт плова",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.0763504999995348,
+        "llm": 0.9527980999991996,
+        "resolve": 0.0006372999996528961,
+        "total": 1.0297858999983873
+      },
+      "results": [
+        {
+          "quote": "Сборник домашних рецептов",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "когда отключат горячую воду",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.0969448999967426,
+        "llm": 0.2824302000008174,
+        "resolve": 0.00016540000069653615,
+        "total": 0.37954049999825656
+      },
+      "results": [
+        {
+          "quote": "Объявление для жильцов дома Отключение горячей воды с 3 по 17 июня.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.582089552238806,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "собрание жильцов",
+      "type": "exact",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.07569789999979548,
+        "llm": 0.2551508000033209,
+        "resolve": 8.829999569570646e-05,
+        "total": 0.3309369999988121
+      },
+      "results": [
+        {
+          "quote": "Собрание жильцов состоится в субботу в 18 часов.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "замена лифта",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": true,
+      "timings": {
+        "retrieval": 0.07405819999985397,
+        "llm": 0.06636200000502868,
+        "resolve": 9.099996532313526e-06,
+        "total": 0.14042930000141496
+      },
+      "results": [],
+      "quote_exact": null
+    },
+    {
+      "doc": "photo_laundry.png",
+      "question": "часы работы прачечной",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.08373120000032941,
+        "llm": 0.2601351000048453,
+        "resolve": 0.00014029999874765053,
+        "total": 0.34400660000392236
+      },
+      "results": [
+        {
+          "quote": "Правила пользования прачечной Прачечная открыта с 8 до 22 часов.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 0.53125,
+      "answer_match": true,
+      "page_match": true
+    },
+    {
+      "doc": "photo_laundry.png",
+      "question": "сушильные машины",
+      "type": "exact",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "not_found": false,
+      "timings": {
+        "retrieval": 0.07438710000133142,
+        "llm": 0.2641700000021956,
+        "resolve": 8.089999755611643e-05,
+        "total": 0.33863800000108313
+      },
+      "results": [
+        {
+          "quote": "Сушильные машины нельзя загружать более чем на 7 кг.",
+          "page": 1,
+          "verified": true,
+          "chunk_ids": [
+            "c1"
+          ]
+        }
+      ],
+      "quote_exact": 1.0,
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "iou": 1.0,
+      "answer_match": true,
+      "page_match": true
+    }
+  ]
+}

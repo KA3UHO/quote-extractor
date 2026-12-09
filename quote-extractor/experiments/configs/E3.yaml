@@ -1,0 +1,11 @@
+id: E3
+axis: E
+name: Без эмбеддингов
+description: Только BM25
+overrides:
+  retrieval:
+    dense_model: none
+    use_dense: false
+approach: rag
+requires:
+- ollama:qwen3:1.7b

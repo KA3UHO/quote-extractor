@@ -1,0 +1,5 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+D1,D,100 слов / overlap 1,ok,,0.9375,1.0,0.7812,0.125,0.0,0.7318,6.3573,2171.5,1296.3,"ошибки: q8, q9, q10"
+D2,D,180 слов / overlap 0,ok,,1.0,1.0,0.7812,0.25,0.0,0.7227,13.9453,2139.1,1296.3,"ошибки: q8, q9, q11"
+D3,D,180 слов / overlap 1,ok,,1.0,1.0,0.8438,0.25,0.0,0.6584,10.4834,1978.5,1296.3,"ошибки: q8, q9, q11"
+D4,D,300 слов / overlap 1,ok,,1.0,1.0,0.75,0.25,0.0,0.6663,17.1852,2155.3,1296.3,"ошибки: q8, q9, q11"

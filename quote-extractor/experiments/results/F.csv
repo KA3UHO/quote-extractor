@@ -1,0 +1,7 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+F1,F,qwen3:0.6b,ok,,1.0,1.0,0.5312,0.75,0.0,0.5594,5.4862,1977.7,498.4,"ошибки: q1, q4, q6"
+F2,F,qwen3:1.7b,ok,,1.0,1.0,0.8438,0.25,0.0,0.6599,10.3276,1977.5,1296.3,"ошибки: q8, q9, q11"
+F3,F,qwen3:4b,ok,,1.0,1.0,0.8438,0.25,0.0,0.7916,1.8502,1977.3,2381.6,"ошибки: q8, q9, q10"
+F4,F,qwen3:1.7b + LoRA,skipped,нет модели qwen3-1.7b-quote в ollama (/api/tags): ollama pull qwen3-1.7b-quote,,,,,,,,,,
+F5,F,qwen3:1.7b fp16,skipped,нет модели qwen3:1.7b-fp16 в ollama (/api/tags): ollama pull qwen3:1.7b-fp16,,,,,,,,,,
+F6,F,Без constrained decoding,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,

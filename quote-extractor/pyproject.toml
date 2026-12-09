@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quote-extractor"
+version = "0.1.0"
+description = "Локальный извлекатель дословных цитат из документов"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pymupdf>=1.24",
+    "pillow>=10.0",
+    "opencv-python-headless>=4.9",
+    "pytesseract>=0.3.10",
+    "rank-bm25>=0.2.2",
+    "snowballstemmer>=2.2",
+    "httpx>=0.27",
+    "psutil>=5.9",
+    "gradio>=4.40",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=3.0"]
+heic = ["pillow-heif>=0.16"]
+paddle = ["paddleocr>=2.7", "paddlepaddle>=2.6"]
+llamacpp = ["llama-cpp-python>=0.2.80"]
+morph = ["pymorphy3>=2.0"]
+plots = ["matplotlib>=3.8"]
+train = ["torch>=2.2", "transformers>=4.44", "trl>=0.10", "peft>=0.12", "datasets>=2.20", "bitsandbytes>=0.43", "anthropic>=0.40"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["tesseract: needs installed tesseract binary"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,11 @@
+id: E1
+axis: E
+name: bge-m3
+description: BAAI/bge-m3 (дефолт)
+overrides:
+  retrieval:
+    dense_model: BAAI/bge-m3
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

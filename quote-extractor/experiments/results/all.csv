@@ -1,0 +1,31 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+A1,A,BM25,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+A2,A,Dense,ok,,0.9375,1.0,0.8125,0.25,0.0,0.6736,11.3611,1978.1,1296.3,"ошибки: q8, q9, q11"
+A3,A,Hybrid RRF,ok,,1.0,1.0,0.8125,0.25,0.0,0.7028,10.7154,1977.6,1296.3,"ошибки: q8, q9, q11"
+A4,A,VLM напрямую,ok,,0.0,0.8571,0.6875,1.0,0.0,1.1123,6.5533,117.4,3052.4,"ошибки: q3, q6, q8"
+A5,A,Hybrid + VLM fallback,ok,,1.0,1.0,0.8438,0.25,0.0,0.6681,7.5615,2158.0,4348.7,"ошибки: q8, q9, q11"
+A6,A,Весь текст в контекст,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+B1,B,Цитата генерируется,ok,,1.0,0.8835,0.7812,0.25,0.0,0.7467,13.2821,1977.3,1296.3,"ошибки: q9, q11, q15"
+B2,B,chunk_ids,ok,,1.0,1.0,0.8438,0.25,0.0,0.6936,10.4609,1978.2,1296.3,"ошибки: q8, q9, q11"
+B2-full,B,B2 без сужения,ok,,1.0,1.0,0.0,0.25,0.0,0.7064,11.4126,1977.7,1296.3,"ошибки: q1, q2, q3"
+B3,B,chunk_ids + span,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+C1,C,Текстовый слой,ok,,1.0,1.0,0.7812,0.25,0.5,0.6845,10.4883,2027.7,1296.3,"ошибки: q8, q9, q11"
+C2,C,Tesseract,ok,,1.0,1.0,0.8438,0.25,0.0,0.6848,11.3705,1978.3,1296.3,"ошибки: q8, q9, q11"
+C3,C,PaddleOCR,skipped,пакет paddleocr не установлен,,,,,,,,,,
+C4,C,VLM-транскрипция,ok,,1.0,1.0,0.7188,0.25,0.0,0.7119,10.3256,2157.8,4348.7,"ошибки: q8, q9, q11"
+D1,D,100 слов / overlap 1,ok,,0.9375,1.0,0.7812,0.125,0.0,0.7318,6.3573,2171.5,1296.3,"ошибки: q8, q9, q10"
+D2,D,180 слов / overlap 0,ok,,1.0,1.0,0.7812,0.25,0.0,0.7227,13.9453,2139.1,1296.3,"ошибки: q8, q9, q11"
+D3,D,180 слов / overlap 1,ok,,1.0,1.0,0.8438,0.25,0.0,0.6584,10.4834,1978.5,1296.3,"ошибки: q8, q9, q11"
+D4,D,300 слов / overlap 1,ok,,1.0,1.0,0.75,0.25,0.0,0.6663,17.1852,2155.3,1296.3,"ошибки: q8, q9, q11"
+E1,E,bge-m3,ok,,1.0,1.0,0.8438,0.25,0.0,0.6677,10.7389,1977.6,1296.3,"ошибки: q8, q9, q11"
+E2,E,e5-small,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+E3,E,Без эмбеддингов,ok,,0.9688,1.0,0.8125,0.5,0.0,0.4493,10.4527,90.2,1296.3,"ошибки: q4, q8, q9"
+F1,F,qwen3:0.6b,ok,,1.0,1.0,0.5312,0.75,0.0,0.5594,5.4862,1977.7,498.4,"ошибки: q1, q4, q6"
+F2,F,qwen3:1.7b,ok,,1.0,1.0,0.8438,0.25,0.0,0.6599,10.3276,1977.5,1296.3,"ошибки: q8, q9, q11"
+F3,F,qwen3:4b,ok,,1.0,1.0,0.8438,0.25,0.0,0.7916,1.8502,1977.3,2381.6,"ошибки: q8, q9, q10"
+F4,F,qwen3:1.7b + LoRA,skipped,нет модели qwen3-1.7b-quote в ollama (/api/tags): ollama pull qwen3-1.7b-quote,,,,,,,,,,
+F5,F,qwen3:1.7b fp16,skipped,нет модели qwen3:1.7b-fp16 в ollama (/api/tags): ollama pull qwen3:1.7b-fp16,,,,,,,,,,
+F6,F,Без constrained decoding,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+G1,G,top-k 3,ok,,0.9062,1.0,0.7812,0.25,0.0,0.5696,10.6788,1978.6,1296.3,"ошибки: q8, q9, q11"
+G2,G,top-k 6,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+G3,G,top-k 10,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,

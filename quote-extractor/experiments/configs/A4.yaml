@@ -1,0 +1,9 @@
+id: A4
+axis: A
+name: VLM напрямую
+description: VLM qwen2.5vl:3b читает каждую страницу без поиска и возвращает цитату
+  сам; verified проверкой подстроки
+overrides: {}
+approach: vlm_direct
+requires:
+- ollama:qwen2.5vl:3b

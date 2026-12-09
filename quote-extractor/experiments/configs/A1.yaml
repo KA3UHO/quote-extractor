@@ -1,0 +1,10 @@
+id: A1
+axis: A
+name: BM25
+description: Только BM25, без dense
+overrides:
+  retrieval:
+    use_dense: false
+approach: rag
+requires:
+- ollama:qwen3:1.7b

@@ -1,0 +1,9 @@
+id: A3
+axis: A
+name: Hybrid RRF
+description: BM25 + dense bge-m3 через RRF (дефолт)
+overrides: {}
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

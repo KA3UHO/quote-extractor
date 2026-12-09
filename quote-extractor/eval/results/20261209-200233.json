@@ -1,0 +1,613 @@
+{
+  "meta": {
+    "timestamp": "2026-12-09T20:02:33",
+    "stage": "retrieval",
+    "versions": {
+      "python": "3.11.18",
+      "pydantic": "2.14.4",
+      "numpy": "2.4.6",
+      "pymupdf": "2.2",
+      "rank-bm25": "0.2.2",
+      "snowballstemmer": "3.2.1",
+      "httpx": "0.29.0",
+      "opencv-python-headless": "5.1.0.95",
+      "pytesseract": "0.3.13",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "psutil": "7.2.2"
+    },
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "cpu_count": 12,
+      "ram_gb": 31.7
+    },
+    "model": null,
+    "embedder": "BAAI/bge-m3",
+    "seed": 42,
+    "temperature": 0,
+    "config": {
+      "ocr": {
+        "engine": "tesseract",
+        "langs": [
+          "ru",
+          "en"
+        ],
+        "dpi": 250,
+        "preprocess": true,
+        "min_text_chars": 20
+      },
+      "chunking": {
+        "target_words": 180,
+        "overlap_blocks": 1,
+        "tokens_per_word": 1.4
+      },
+      "retrieval": {
+        "dense_model": "BAAI/bge-m3",
+        "top_k": 6,
+        "rrf_k": 60,
+        "use_bm25": true,
+        "use_dense": true,
+        "split_subqueries": true
+      },
+      "llm": {
+        "backend": "ollama",
+        "model": "qwen3:1.7b",
+        "host": "http://localhost:11434",
+        "gguf_path": null,
+        "temperature": 0,
+        "timeout_s": 60,
+        "seed": 42,
+        "constrained": true,
+        "num_ctx": 8192
+      },
+      "quote": {
+        "max_chars": 1500,
+        "mode": "chunk_ids",
+        "narrow": true
+      },
+      "vlm_fallback": {
+        "enabled": false,
+        "model": "qwen2.5vl:3b",
+        "ocr_conf_threshold": 0.6
+      },
+      "cache_dir": "<USERPROFILE>\\OneDrive\\Desktop\\quote-extractor\\.cache"
+    }
+  },
+  "metrics": {
+    "n_questions": 40,
+    "n_answerable": 32,
+    "k": 6,
+    "hit_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "latency_p50_s": 0.08545115000015358,
+    "latency_p95_s": 0.1581036249957833,
+    "index_time_max_s": 0.046852599996782374,
+    "peak_rss_mb": 1973.7,
+    "ru_maxrss_mb": 1975.1
+  },
+  "per_question": [
+    {
+      "doc": "lease.pdf",
+      "question": "что сказано про залог",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "какой срок аренды",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "сколько стоит аренда в месяц и до какого числа платить",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "можно ли держать кошку или собаку",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "как расторгнуть договор раньше срока",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "кто платит за свет и воду",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "залог; срок аренды",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "субаренда; осмотр квартиры арендодателем",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "штраф за курение в квартире",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "рецепт борща",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "lease.pdf",
+      "question": "сколько стоит место на парковке",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "транспортировочные болты",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "код ошибки E21",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как стирать шерстяной свитер",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как часто чистить фильтр насоса",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "можно ли включать машину через удлинитель",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "гарантийный срок; быстрая программа",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "сколько электроэнергии потребляет сушилка",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "manual.pdf",
+      "question": "как подключить машину к wifi",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 3.14",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c7",
+        "c6",
+        "c3",
+        "c4",
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 4.7",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c3",
+        "c7",
+        "c8",
+        "c2",
+        "c1",
+        "c4"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 5.3",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c4",
+        "c3",
+        "c5",
+        "c2",
+        "c6"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "формула дискриминанта",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c2",
+        "c6",
+        "c4",
+        "c3",
+        "c7"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "как найти площадь треугольника",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c7",
+        "c3",
+        "c5",
+        "c2",
+        "c6"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "ответ к задаче 3.14",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c7",
+        "c6",
+        "c1",
+        "c3",
+        "c4"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "задача про скидку на товар",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c2",
+        "c3",
+        "c7",
+        "c4",
+        "c6",
+        "c5"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 3.16; Задача 4.2",
+      "type": "composite",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c8",
+        "c4",
+        "c7",
+        "c1",
+        "c3",
+        "c6",
+        "c2",
+        "c5"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "Задача 9.4",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c4",
+        "c3",
+        "c1",
+        "c6",
+        "c7",
+        "c5"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "задача про поезд, который ехал 3 часа",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c6",
+        "c4",
+        "c5",
+        "c7",
+        "c3",
+        "c2"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "textbook.pdf",
+      "question": "теорема Пифагора",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1",
+        "c3",
+        "c7",
+        "c4",
+        "c6",
+        "c2"
+      ]
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "рецепт борща",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "как приготовить сырники",
+      "type": "exact",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "сколько должно стоять тесто для блинов",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "сколько хранить блины",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "recipes.pdf",
+      "question": "рецепт плова",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "когда отключат горячую воду",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "собрание жильцов",
+      "type": "exact",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "scan_notice.pdf",
+      "question": "замена лифта",
+      "type": "negative",
+      "answerable": false,
+      "ocr": false,
+      "retrieved": [
+        "c1"
+      ]
+    },
+    {
+      "doc": "photo_laundry.png",
+      "question": "часы работы прачечной",
+      "type": "semantic",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "doc": "photo_laundry.png",
+      "question": "сушильные машины",
+      "type": "exact",
+      "answerable": true,
+      "ocr": true,
+      "retrieved": [
+        "c1"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    }
+  ]
+}

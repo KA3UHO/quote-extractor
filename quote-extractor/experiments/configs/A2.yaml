@@ -1,0 +1,11 @@
+id: A2
+axis: A
+name: Dense
+description: Только dense bge-m3, без BM25
+overrides:
+  retrieval:
+    use_bm25: false
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

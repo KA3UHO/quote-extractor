@@ -1,0 +1,11 @@
+id: G3
+axis: G
+name: top-k 10
+description: top-k 10
+overrides:
+  retrieval:
+    top_k: 10
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

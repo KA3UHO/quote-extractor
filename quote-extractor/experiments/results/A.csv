@@ -1,0 +1,7 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+A1,A,BM25,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,
+A2,A,Dense,ok,,0.9375,1.0,0.8125,0.25,0.0,0.6736,11.3611,1978.1,1296.3,"ошибки: q8, q9, q11"
+A3,A,Hybrid RRF,ok,,1.0,1.0,0.8125,0.25,0.0,0.7028,10.7154,1977.6,1296.3,"ошибки: q8, q9, q11"
+A4,A,VLM напрямую,ok,,0.0,0.8571,0.6875,1.0,0.0,1.1123,6.5533,117.4,3052.4,"ошибки: q3, q6, q8"
+A5,A,Hybrid + VLM fallback,ok,,1.0,1.0,0.8438,0.25,0.0,0.6681,7.5615,2158.0,4348.7,"ошибки: q8, q9, q11"
+A6,A,Весь текст в контекст,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,

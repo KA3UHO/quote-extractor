@@ -1,0 +1,11 @@
+id: B3
+axis: B
+name: chunk_ids + span
+description: chunk_ids и смещения span внутри чанка
+overrides:
+  quote:
+    mode: span
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

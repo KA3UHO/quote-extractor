@@ -1,0 +1,11 @@
+id: F1
+axis: F
+name: qwen3:0.6b
+description: qwen3:0.6b
+overrides:
+  llm:
+    model: qwen3:0.6b
+approach: rag
+requires:
+- ollama:qwen3:0.6b
+- pkg:sentence_transformers

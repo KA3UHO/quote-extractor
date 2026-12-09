@@ -1,0 +1,12 @@
+id: D1
+axis: D
+name: 100 слов / overlap 1
+description: 100 слов / overlap 1
+overrides:
+  chunking:
+    target_words: 100
+    overlap_blocks: 1
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

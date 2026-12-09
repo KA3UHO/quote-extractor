@@ -1,0 +1,11 @@
+id: F2
+axis: F
+name: qwen3:1.7b
+description: Дефолт, Q4_K_M
+overrides:
+  llm:
+    model: qwen3:1.7b
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

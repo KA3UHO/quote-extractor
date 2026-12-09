@@ -1,0 +1,8 @@
+id: A6
+axis: A
+name: Весь текст в контекст
+description: Все чанки документа в extract без поиска
+overrides: {}
+approach: full_context
+requires:
+- ollama:qwen3:1.7b

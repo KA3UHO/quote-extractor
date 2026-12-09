@@ -1,0 +1,11 @@
+id: F5
+axis: F
+name: qwen3:1.7b fp16
+description: 'Допущение: тег qwen3:1.7b-fp16 в ollama library; тег qwen3:1.7b = Q4_K_M'
+overrides:
+  llm:
+    model: qwen3:1.7b-fp16
+approach: rag
+requires:
+- ollama:qwen3:1.7b-fp16
+- pkg:sentence_transformers

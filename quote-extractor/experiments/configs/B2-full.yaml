@@ -1,0 +1,12 @@
+id: B2-full
+axis: B
+name: B2 без сужения
+description: chunk_ids, цитата = весь текст чанков без сужения до абзаца
+overrides:
+  quote:
+    mode: chunk_ids
+    narrow: false
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

@@ -1,0 +1,12 @@
+id: F4
+axis: F
+name: qwen3:1.7b + LoRA
+description: Дообученная модель, импортированная в ollama как qwen3-1.7b-quote; без
+  неё вариант skipped
+overrides:
+  llm:
+    model: qwen3-1.7b-quote
+approach: rag
+requires:
+- ollama:qwen3-1.7b-quote
+- pkg:sentence_transformers

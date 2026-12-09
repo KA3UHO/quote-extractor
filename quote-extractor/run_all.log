@@ -1,0 +1,146 @@
+
+==> python doctor.py
+✓ Python >= 3.11: 3.11.18
+✓ Пакеты из pyproject: 13 пакетов импортируются
+✓ tesseract в PATH: <USERPROFILE>\Documents\Codex\2026-12-09\python-3-11-ollama-https-ollama\work\runtime\tesseract\tesseract.EXE
+✓ tesseract: языки rus+eng: rus, eng есть
+✓ ollama на http://localhost:11434: версия 0.40.21
+✓ модель qwen3:1.7b (основная): скачана
+✓ модель qwen3:0.6b (опционально): скачана
+✓ модель qwen3:4b (опционально): скачана
+✓ модель qwen2.5vl:3b (опционально): скачана
+✓ sentence-transformers: импортируется
+✓ BAAI/bge-m3 в кэше HF: <USERPROFILE>\Documents\Codex\2026-12-09\python-3-11-ollama-https-ollama\work\runtime\huggingface\hub\models--BAAI--bge-m3
+✓ ОЗУ: всего 31.7 ГБ, свободно 17.9 ГБ
+✓ Диск: свободно 601.8 ГБ
+✓ Кириллический шрифт (gold): C:/Windows/Fonts/arial.ttf
+
+Всё обязательное на месте
+==> python -m pytest -q
+........................................................................ [ 62%]
+...........................................                              [100%]
+115 passed in 14.78s
+==> python eval/gold/make_docs.py --check
+gold.jsonl совпадает с документами
+==> python eval/run_eval.py --stage retrieval
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 37211.22it/s]
+Оценка: stage=retrieval, модель=None, эмбеддер=BAAI/bge-m3, 2026-12-09T20:02:33
+
+| метрика | значение |
+|---|---|
+| вопросов | 40 |
+| с ответом | 32 |
+| k | 6 |
+| hit@k | 1.000 |
+| recall@k | 1.000 |
+| latency p50, с | 0.085 |
+| latency p95, с | 0.158 |
+| индексация max, с | 0.047 |
+| пик RSS, МБ | 1973.700 |
+| ru_maxrss, МБ | 1975.100 |
+
+Сохранено: <USERPROFILE>\OneDrive\Desktop\quote-extractor\eval\results\20261209-200233.json и <USERPROFILE>\OneDrive\Desktop\quote-extractor\eval\results\20261209-200233.md
+==> python eval/run_eval.py --baseline
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 52138.77it/s]
+Оценка: stage=full, модель=ollama:qwen3:1.7b, эмбеддер=BAAI/bge-m3, 2026-12-09T20:04:07
+
+| метрика | значение |
+|---|---|
+| вопросов | 40 |
+| с ответом | 32 |
+| k | 6 |
+| hit@k | 1.000 |
+| recall@k | 1.000 |
+| quote_exact | 1.000 |
+| answer_match (IoU>=0.5) | 0.812 |
+| средний IoU | 0.711 |
+| страница верна | 0.875 |
+| refusal_accuracy | 0.250 |
+| ложные отказы | 0.000 |
+| latency p50, с | 0.705 |
+| latency p95, с | 9.969 |
+| индексация max, с | 0.008 |
+| пик RSS, МБ | 1977.100 |
+| ru_maxrss, МБ | 1978.600 |
+
+| тип | n | answer_match | hit@k |
+|---|---|---|---|
+| composite | 4 | 0.500 | 1.000 |
+| exact | 14 | 0.857 | 1.000 |
+| semantic | 14 | 0.857 | 1.000 |
+
+Сохранено: <USERPROFILE>\OneDrive\Desktop\quote-extractor\eval\results\baseline.json и <USERPROFILE>\OneDrive\Desktop\quote-extractor\eval\results\baseline.md
+==> python experiments/run_experiments.py --all
+A1   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+A2   ok       ошибки: q8, q9, q11
+A3   ok       ошибки: q8, q9, q11
+A4   ok       ошибки: q3, q6, q8
+A5   ok       ошибки: q8, q9, q11
+A6   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+B1   ok       ошибки: q9, q11, q15
+B2   ok       ошибки: q8, q9, q11
+B2-full ok       ошибки: q1, q2, q3
+B3   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+C1   ok       ошибки: q8, q9, q11
+C2   ok       ошибки: q8, q9, q11
+C3   skipped  пакет paddleocr не установлен
+C4   ok       ошибки: q8, q9, q11
+D1   ok       ошибки: q8, q9, q10
+D2   ok       ошибки: q8, q9, q11
+D3   ok       ошибки: q8, q9, q11
+D4   ok       ошибки: q8, q9, q11
+E1   ok       ошибки: q8, q9, q11
+E2   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+E3   ok       ошибки: q4, q8, q9
+F1   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+F2   ok       ошибки: q8, q9, q11
+F3   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+F4   skipped  нет модели qwen3-1.7b-quote в ollama (/api/tags): ollama pull qwen3-1.7b-quote
+F5   skipped  нет модели qwen3:1.7b-fp16 в ollama (/api/tags): ollama pull qwen3:1.7b-fp16
+F6   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+G1   ok       ошибки: q8, q9, q11
+G2   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+G3   failed   BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py
+результаты: <USERPROFILE>\OneDrive\Desktop\quote-extractor\experiments\results
+==> python docs/build_approaches.py
+собран <USERPROFILE>\OneDrive\Desktop\quote-extractor\docs\APPROACHES.md
+==> python docs/check_approaches.py
+расхождений нет
+==> Созданные или обновлённые файлы:
+.\docs\APPROACHES.md
+.\docs\img\quality_vs_latency.png
+.\eval\gold\docs\lease.pdf
+.\eval\gold\docs\manual.pdf
+.\eval\gold\docs\photo_laundry.png
+.\eval\gold\docs\recipes.pdf
+.\eval\gold\docs\scan_notice.pdf
+.\eval\gold\docs\textbook.pdf
+.\eval\gold\gold.jsonl
+.\eval\results\20261209-200233.json
+.\eval\results\20261209-200233.md
+.\eval\results\baseline.json
+.\eval\results\baseline.md
+.\experiments\results\A.csv
+.\experiments\results\all.csv
+.\experiments\results\B.csv
+.\experiments\results\C.csv
+.\experiments\results\D.csv
+.\experiments\results\E.csv
+.\experiments\results\F.csv
+.\experiments\results\G.csv
+.\experiments\results\results.json
+==> Warm model and retry F1 (qwen3:0.6b)
+F1   ok       ошибки: q1, q4, q6
+результаты: <USERPROFILE>\Documents\Codex\2026-12-09\python-3-11-ollama-https-ollama\work\runtime\retry-F1
+==> Warm model and retry F3 (qwen3:4b)
+F3   ok       ошибки: q8, q9, q10
+результаты: <USERPROFILE>\Documents\Codex\2026-12-09\python-3-11-ollama-https-ollama\work\runtime\retry-F3
+Recovered variants: F1, F3
+собран <USERPROFILE>\OneDrive\Desktop\quote-extractor\docs\APPROACHES.md
+расхождений нет

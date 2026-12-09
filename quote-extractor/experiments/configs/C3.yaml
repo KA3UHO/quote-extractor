@@ -1,0 +1,12 @@
+id: C3
+axis: C
+name: PaddleOCR
+description: PaddleOCR
+overrides:
+  ocr:
+    engine: paddle
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers
+- pkg:paddleocr

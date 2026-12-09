@@ -1,0 +1,12 @@
+id: C2
+axis: C
+name: Tesseract
+description: Tesseract rus+eng (дефолт)
+overrides:
+  ocr:
+    engine: tesseract
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers
+- bin:tesseract

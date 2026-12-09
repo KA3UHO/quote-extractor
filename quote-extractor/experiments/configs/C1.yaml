@@ -1,0 +1,12 @@
+id: C1
+axis: C
+name: Текстовый слой
+description: Только текстовый слой PyMuPDF, OCR-страницы не распознаются (min_text_chars
+  0)
+overrides:
+  ocr:
+    min_text_chars: 0
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

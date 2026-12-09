@@ -1,0 +1,11 @@
+id: B1
+axis: B
+name: Цитата генерируется
+description: Модель пишет цитату сама
+overrides:
+  quote:
+    mode: generated
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

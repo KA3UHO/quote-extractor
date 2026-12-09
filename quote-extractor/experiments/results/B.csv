@@ -1,0 +1,5 @@
+id,axis,name,status,reason,hit_at_k,quote_exact,answer_match,refusal_accuracy,cer,latency_p50,latency_p95,peak_ram_mb,model_size_mb,notes
+B1,B,Цитата генерируется,ok,,1.0,0.8835,0.7812,0.25,0.0,0.7467,13.2821,1977.3,1296.3,"ошибки: q9, q11, q15"
+B2,B,chunk_ids,ok,,1.0,1.0,0.8438,0.25,0.0,0.6936,10.4609,1978.2,1296.3,"ошибки: q8, q9, q11"
+B2-full,B,B2 без сужения,ok,,1.0,1.0,0.0,0.25,0.0,0.7064,11.4126,1977.7,1296.3,"ошибки: q1, q2, q3"
+B3,B,chunk_ids + span,failed,BackendUnavailable: LLM-бэкенд недоступен (http://localhost:11434): timed out. Запустите ollama (`ollama serve`) и проверьте окружение: python doctor.py,,,,,,,,,,

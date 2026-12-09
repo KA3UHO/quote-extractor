@@ -1,0 +1,11 @@
+id: F6
+axis: F
+name: Без constrained decoding
+description: format=json вместо JSON-схемы
+overrides:
+  llm:
+    constrained: false
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

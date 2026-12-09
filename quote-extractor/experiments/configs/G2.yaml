@@ -1,0 +1,11 @@
+id: G2
+axis: G
+name: top-k 6
+description: Дефолт
+overrides:
+  retrieval:
+    top_k: 6
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

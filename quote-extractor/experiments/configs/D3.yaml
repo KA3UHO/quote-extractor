@@ -1,0 +1,12 @@
+id: D3
+axis: D
+name: 180 слов / overlap 1
+description: Дефолт
+overrides:
+  chunking:
+    target_words: 180
+    overlap_blocks: 1
+approach: rag
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers

@@ -1,0 +1,36 @@
+ocr:
+  engine: tesseract     # tesseract | paddle
+  langs: [ru, en]
+  dpi: 250
+  preprocess: true
+  min_text_chars: 20
+chunking:
+  target_words: 180
+  overlap_blocks: 1
+  tokens_per_word: 1.4
+retrieval:
+  dense_model: BAAI/bge-m3   # BAAI/bge-m3 | intfloat/multilingual-e5-small | none | hash
+  top_k: 6
+  rrf_k: 60
+  use_bm25: true
+  use_dense: true
+  split_subqueries: true
+llm:
+  backend: ollama       # ollama | llamacpp | mock
+  model: qwen3:1.7b
+  host: http://localhost:11434
+  gguf_path: null
+  temperature: 0
+  timeout_s: 60
+  seed: 42
+  constrained: true
+  num_ctx: 8192
+quote:
+  max_chars: 1500
+  mode: chunk_ids       # chunk_ids (B2) | span (B3) | generated (B1)
+  narrow: true          # true | false
+vlm_fallback:
+  enabled: false
+  model: qwen2.5vl:3b
+  ocr_conf_threshold: 0.6
+cache_dir: .cache

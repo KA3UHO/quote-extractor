@@ -1,0 +1,10 @@
+id: C4
+axis: C
+name: VLM-транскрипция
+description: Сканы переписывает VLM qwen2.5vl:3b, блок = вся страница
+overrides: {}
+approach: vlm_ocr
+requires:
+- ollama:qwen3:1.7b
+- pkg:sentence_transformers
+- ollama:qwen2.5vl:3b
