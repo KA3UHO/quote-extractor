@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Extractor — демо</title>
+  <style>
+    body { margin: 0; background: #f5f7fb; color: #172539; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1280px; margin: auto; padding: 22px clamp(12px, 3vw, 36px); }
+    header { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); }
+    a { color: #184799; }
+    p { margin: .4rem 0 1rem; }
+    iframe { display: block; width: 100%; height: max(75vh, 680px); border: 1px solid #d5deea; border-radius: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Quote Extractor</h1>
+      <a href="https://c63ef6fcbc72de4f3a.gradio.live/" target="_blank" rel="noopener noreferrer">Открыть демо в отдельной вкладке</a>
+    </header>
+    <p>Загрузите PDF или фото до 20 МБ и напишите, какую цитату найти. Для временного демо используйте тестовые документы.</p>
+    <iframe src="https://c63ef6fcbc72de4f3a.gradio.live/" title="Загрузка документа и извлечение цитаты" referrerpolicy="no-referrer"></iframe>
+  </main>
+</body>
+</html>
