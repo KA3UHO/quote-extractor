@@ -12,11 +12,27 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from src.app import run_query
+from src import pipeline
 from src.config import load_config
-from src.pipeline import BackendUnavailable
+from src.render import render_highlight
 
 MAX_BYTES = 20 * 1024 * 1024
+
+
+def _page_previews(path, blocks, items):
+    page_sizes = {block.page: block.page_size for block in blocks if block.page_size}
+    boxes_by_page = {}
+    for item in items:
+        for page, box in item.bboxes:
+            boxes_by_page.setdefault(page, set()).add(tuple(box))
+
+    previews = []
+    for page, boxes in sorted(boxes_by_page.items()):
+        image = render_highlight(path, page, sorted(boxes), page_sizes.get(page))
+        buffer = io.BytesIO()
+        image.save(buffer, format="JPEG", quality=82)
+        previews.append({"page": page, "jpeg": base64.b64encode(buffer.getvalue()).decode("ascii")})
+    return previews
 
 
 def _suffix(data: bytes) -> str:
@@ -56,18 +72,14 @@ def create_app(cache_dir: Path, page: Path | None = None) -> FastAPI:
             raise HTTPException(429, "Модель обрабатывает другой запрос. Попробуйте ещё раз через несколько секунд.")
         try:
             try:
-                result = run_query(str(path), prompt, cfg)
-            except BackendUnavailable as exc:
+                document = pipeline.index_document(path, cfg)
+                items = pipeline.answer(document, prompt, cfg).results
+                previews = _page_previews(path, document.blocks, items)
+            except pipeline.BackendUnavailable as exc:
                 raise HTTPException(503, "Модель временно недоступна.") from exc
             except (OSError, ValueError, RuntimeError) as exc:
                 raise HTTPException(422, "Не удалось обработать документ.") from exc
-            image_data = None
-            if result["image"] is not None:
-                buffer = io.BytesIO()
-                result["image"].convert("RGB").save(buffer, format="JPEG", quality=82)
-                image_data = base64.b64encode(buffer.getvalue()).decode("ascii")
-            items = result["state"]["results"] if result["state"] else []
-            return {"items": items, "page_preview_jpeg": image_data}
+            return {"items": [item.model_dump() for item in items], "page_previews": previews}
         finally:
             busy.release()
 
