@@ -5,13 +5,14 @@ import gradio as gr
 
 from src import pipeline
 from src.config import load_config
-from src.ingest import loader
+from src.embeddings import get_embedder
 from src.render import render_highlight
 from src.schemas import NotFound, ResultItem
 
 FILE_TYPES = [".pdf", ".png", ".jpg", ".jpeg", ".heic"]
 NOT_FOUND = NotFound().message
 DPI = 150
+APP_TITLE = "Цитаты из документов"
 
 
 def _noop(*a, **k):
@@ -49,9 +50,7 @@ def run_query(file_path, query: str, cfg: dict, progress=_noop, llm=None, embedd
     if not (query or "").strip():
         return {"markdown": "Введите, что извлечь", "choices": [], "image": None, "quote": "", "state": None}
     path = str(file_path)
-    progress(0.05, desc="Парсинг и OCR")
-    loader.load(path, cfg)
-    progress(0.3, desc="Индексация")
+    progress(0.05, desc="Чтение и индексация документа")
     doc = pipeline.index_document(path, cfg, embedder=embedder)
     progress(0.55, desc="Поиск")
     progress(0.7, desc="Ответ модели")
@@ -75,9 +74,11 @@ def select_item(choice: str, state: dict | None, cfg: dict, embedder=None):
     return highlight_for(state["path"], doc, r), r.quote
 
 
-def build_ui(cfg: dict) -> gr.Blocks:
-    with gr.Blocks(title="Извлечение дословных цитат") as ui:
-        gr.Markdown("## Извлечение дословных цитат\nЦитаты вырезаются из документа кодом, модель только выбирает фрагменты")
+def build_ui(cfg: dict, embedder=None) -> gr.Blocks:
+    if embedder is None:
+        embedder = get_embedder(cfg)
+    with gr.Blocks(title=APP_TITLE) as ui:
+        gr.Markdown(f"## {APP_TITLE}\nЗагрузите документ и напишите, какую цитату найти.")
         state = gr.State(None)
         with gr.Row():
             with gr.Column(scale=1):
@@ -92,7 +93,7 @@ def build_ui(cfg: dict) -> gr.Blocks:
 
         def on_search(f, q, progress=gr.Progress()):  # noqa: B008
             try:
-                out = run_query(f, q, cfg, progress=progress)
+                out = run_query(f, q, cfg, progress=progress, embedder=embedder)
             except pipeline.BackendUnavailable as e:
                 raise gr.Error(str(e)) from e
             value = out["choices"][0] if out["choices"] else None
@@ -100,7 +101,7 @@ def build_ui(cfg: dict) -> gr.Blocks:
                     out["image"], out["state"])
 
         def on_pick(choice, st):
-            return select_item(choice, st, cfg)
+            return select_item(choice, st, cfg, embedder=embedder)
 
         btn.click(on_search, [file, query], [cards, pick, quote, page, state])
         query.submit(on_search, [file, query], [cards, pick, quote, page, state])

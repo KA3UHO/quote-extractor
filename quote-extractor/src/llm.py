@@ -76,6 +76,10 @@ class OllamaBackend:
         }
         if self.use_think:
             payload["think"] = False
+        if "num_predict" in self.cfg:
+            payload["options"]["num_predict"] = self.cfg["num_predict"]
+        if "keep_alive" in self.cfg:
+            payload["keep_alive"] = self.cfg["keep_alive"]
         return payload
 
     def _post(self, system: str, user: str, schema: dict | None) -> str:
