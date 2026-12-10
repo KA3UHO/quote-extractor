@@ -1,4 +1,4 @@
-# Цитаты из документов
+# Quote Extractor
 
 **[Открыть демо и загрузить документ](https://ka3uho.github.io/git_project/)**
 
