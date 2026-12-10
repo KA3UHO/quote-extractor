@@ -29,18 +29,20 @@
     figcaption { margin-bottom: 6px; font-weight: 600; }
     img { display: block; width: 100%; height: auto; border: 1px solid #d5deeb; border-radius: 8px; }
     img[hidden] { display: none; }
+    [hidden] { display: none !important; }
+    #ready-example { margin-top: 16px; }
     footer { margin-top: 16px; color: #405168; font-size: 14px; }
     a { color: #164cac; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body data-api="https://e1b7d543031649a1d9.gradio.live">
+<body data-api="">
   <main>
     <header>
       <h1>Цитаты из документов</h1>
-      <p>Загрузите PDF или фотографию страницы и напишите, какой фрагмент найти.</p>
+      <p>Поиск дословных цитат в PDF, сканах и фотографиях.</p>
     </header>
-    <div class="grid">
+    <div class="grid" id="live-demo" hidden>
       <form id="search">
         <label for="file">Документ</label>
         <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required aria-describedby="privacy">
@@ -58,7 +60,23 @@
         <div id="previews"></div>
       </section>
     </div>
-    <footer id="privacy">Для временного демо используйте учебные материалы. Файлы до 20 МБ.
+    <section id="ready-example" aria-labelledby="example-title">
+      <h2 id="example-title">Пример работы на учебном договоре</h2>
+      <p>Сохранённый результат запроса к модели. Запрос: «Что сказано про срок аренды и залог?»</p>
+        <blockquote>Срок аренды составляет 11 месяцев с даты подписания акта приёма и передачи квартиры.</blockquote>
+        <p class="page"><a href="#example-page-1">Страница 1</a> · сверено с текстом документа</p>
+        <blockquote>При подписании договора Арендатор вносит залог в размере 30000 рублей. Залог возвращается в течение 10 дней после окончания аренды при отсутствии повреждений имущества.</blockquote>
+        <p class="page"><a href="#example-page-2">Страница 2</a> · сверено с текстом документа</p>
+        <figure id="example-page-1">
+          <figcaption>Страница 1</figcaption>
+          <img src="https://ka3uho.github.io/git_project/example-page-1.jpg" alt="Страница 1 с подсвеченной цитатой" loading="lazy">
+        </figure>
+        <figure id="example-page-2">
+          <figcaption>Страница 2</figcaption>
+          <img src="https://ka3uho.github.io/git_project/example-page-2.jpg" alt="Страница 2 с подсвеченной цитатой" loading="lazy">
+        </figure>
+    </section>
+    <footer id="privacy"><span id="upload-limit" hidden>Файлы до 20 МБ. </span>
       <a href="https://github.com/KA3UHO/git_project/tree/main/quote-extractor">Код и результаты оценки</a>.
     </footer>
   </main>
@@ -71,7 +89,11 @@
     const previews = document.querySelector('#previews');
     const submit = document.querySelector('#submit');
     const example = document.querySelector('#example');
-    const api = location.hostname.endsWith('.github.io') ? document.body.dataset.api : '';
+    const isPublished = location.hostname.endsWith('.github.io');
+    const api = isPublished ? document.body.dataset.api : '';
+    const liveEnabled = !isPublished || Boolean(api);
+    document.querySelector('#live-demo').hidden = !liveEnabled;
+    document.querySelector('#upload-limit').hidden = !liveEnabled;
 
     async function requestModel(endpoint, data) {
       const request = () => fetch(api + endpoint, {method: 'POST', body: data});
