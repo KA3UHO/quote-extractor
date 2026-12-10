@@ -36,18 +36,19 @@
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body data-api="">
+<body>
   <main>
     <header>
       <h1>Цитаты из документов</h1>
       <p>Поиск дословных цитат в PDF, сканах и фотографиях.</p>
     </header>
-    <div class="grid" id="live-demo" hidden>
+    <div class="grid" id="live-demo">
       <form id="search">
         <label for="file">Документ</label>
         <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required aria-describedby="privacy">
         <label for="prompt">Что найти</label>
         <textarea id="prompt" name="prompt" rows="3" maxlength="2000" required placeholder="Что сказано про залог?"></textarea>
+        <p id="browser-mode" hidden>Поиск по тексту выполняется в браузере. Для PDF без текстового слоя и фотографий используется распознавание текста.</p>
         <div class="buttons">
           <button id="submit" type="submit">Найти цитату</button>
           <button id="example" class="secondary" type="button">Попробовать пример</button>
@@ -76,7 +77,7 @@
           <img src="https://ka3uho.github.io/git_project/example-page-2.jpg" alt="Страница 2 с подсвеченной цитатой" loading="lazy">
         </figure>
     </section>
-    <footer id="privacy"><span id="upload-limit" hidden>Файлы до 20 МБ. </span>
+    <footer id="privacy">Файлы до 20 МБ. <span id="browser-privacy" hidden>Документ и запрос не отправляются на сервер. </span>
       <a href="https://github.com/KA3UHO/git_project/tree/main/quote-extractor">Код и результаты оценки</a>.
     </footer>
   </main>
@@ -89,14 +90,12 @@
     const previews = document.querySelector('#previews');
     const submit = document.querySelector('#submit');
     const example = document.querySelector('#example');
-    const isPublished = location.hostname.endsWith('.github.io');
-    const api = isPublished ? document.body.dataset.api : '';
-    const liveEnabled = !isPublished || Boolean(api);
-    document.querySelector('#live-demo').hidden = !liveEnabled;
-    document.querySelector('#upload-limit').hidden = !liveEnabled;
+    const inBrowser = location.hostname.endsWith('.github.io') || location.pathname.startsWith('/git_project/');
+    document.querySelector('#browser-mode').hidden = !inBrowser;
+    document.querySelector('#browser-privacy').hidden = !inBrowser;
 
     async function requestModel(endpoint, data) {
-      const request = () => fetch(api + endpoint, {method: 'POST', body: data});
+      const request = () => fetch(endpoint, {method: 'POST', body: data});
       try {
         return await request();
       } catch (error) {
@@ -112,19 +111,12 @@
       status.textContent = message;
     }
 
-    async function search(endpoint, data) {
+    async function search(load) {
       setBusy(true, 'Ищу цитату…');
       results.replaceChildren();
       previews.replaceChildren();
       try {
-        const response = await requestModel(endpoint, data);
-        let body;
-        try {
-          body = await response.json();
-        } catch {
-          throw new Error('Сервис временно недоступен. Попробуйте позже.');
-        }
-        if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Не удалось обработать запрос.');
+        const body = await load();
         const pages = body.page_previews ?? (body.items.length && body.page_preview_jpeg
           ? [{page: body.items[0].page, jpeg: body.page_preview_jpeg}]
           : []);
@@ -147,10 +139,13 @@
               page.append(label);
             }
           }
-          if (item.verified) page.append(' · сверено с текстом документа');
+          if (item.ocr) page.append(' · распознано на скане');
+          else if (item.verified) page.append(' · сверено с текстом документа');
           results.append(quote, page);
         }
-        if (!body.items.length) results.textContent = 'Цитата по этому запросу не найдена.';
+        if (!body.items.length) results.textContent = body.unreadable
+          ? 'В документе не удалось прочитать текст.'
+          : 'Цитата по этому запросу не найдена.';
         for (const {page, jpeg} of pages) {
           const figure = document.createElement('figure');
           figure.id = `preview-page-${page}`;
@@ -165,14 +160,23 @@
         setBusy(false, 'Готово.');
       } catch (error) {
         results.textContent = 'Результат пока недоступен.';
-        if (error instanceof TypeError && api) {
-          const link = document.createElement('a');
-          link.href = api + '/';
-          link.textContent = 'Открыть демо напрямую';
-          results.append(' ', link);
-        }
-        setBusy(false, error instanceof TypeError ? 'Связь с моделью прервалась. Попробуйте ещё раз.' : error.message);
+        const message = inBrowser
+          ? 'Не удалось загрузить обработчик файла. Проверьте подключение и повторите запрос.'
+          : 'Связь с моделью прервалась. Попробуйте ещё раз.';
+        setBusy(false, error instanceof TypeError ? message : error.message);
       }
+    }
+
+    async function modelResult(endpoint, data) {
+      const response = await requestModel(endpoint, data);
+      let body;
+      try {
+        body = await response.json();
+      } catch {
+        throw new Error('Сервис временно недоступен. Попробуйте позже.');
+      }
+      if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Не удалось обработать запрос.');
+      return body;
     }
 
     form.addEventListener('submit', event => {
@@ -181,11 +185,29 @@
         status.textContent = 'Размер файла не должен превышать 20 МБ.';
         return;
       }
-      search('/extract', new FormData(form));
+      const query = prompt.value.trim();
+      if (!query) {
+        status.textContent = 'Введите, что нужно найти.';
+        return;
+      }
+      if (inBrowser) {
+        const documentFile = file.files[0];
+        search(async () => {
+          const {extractBrowser} = await import('./browser-search.js');
+          return extractBrowser(documentFile, query, message => { status.textContent = message; });
+        });
+      } else {
+        const data = new FormData(form);
+        search(() => modelResult('/extract', data));
+      }
     });
     example.addEventListener('click', () => {
-      prompt.value = 'Что сказано про залог?';
-      search('/example');
+      if (inBrowser) {
+        document.querySelector('#ready-example').scrollIntoView();
+      } else {
+        prompt.value = 'Что сказано про залог?';
+        search(() => modelResult('/example'));
+      }
     });
   </script>
 </body>
